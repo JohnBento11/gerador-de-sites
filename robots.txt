@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# O Vault é um site estático de página única.

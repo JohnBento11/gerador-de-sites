@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Vault — Biblioteca criativa local</title>
+  <meta name="description" content="Prompts, skills, scripts, paletas, tipografias e referências para transformar briefing em direção. Um acervo criativo local-first, sem conta e sem servidor.">
+  <meta name="theme-color" content="#0d100e">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Vault">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Vault">
+  <meta property="og:title" content="Vault — Biblioteca criativa local">
+  <meta property="og:description" content="Um acervo de prompts, skills, scripts, paletas e referências. Copie, adapte e transforme — direto no navegador.">
+  <meta property="og:image" content="assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vault — Biblioteca criativa local">
+  <meta name="twitter:description" content="Prompts, skills, scripts, paletas e referências em um acervo local-first.">
+  <meta name="twitter:image" content="assets/img/og-cover.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/catalog.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.51 4.04 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5-5 5 5"/><path d="M12 5v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5L7 22l-5-5L15 4Z"/><path d="m14 5 5 5"/><path d="M6 2v4M4 4h4M19 15v4M17 17h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r=".6" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r=".6" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r=".6" fill="currentColor" stroke="none"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.4 0 2.5-1.1 2.5-2.5 0-.6-.2-1.2-.6-1.6-.4-.4-.6-1-.6-1.6 0-1.4 1.1-2.5 2.5-2.5H17c3 0 5-2 5-4.5C22 5.5 17.5 2 12 2Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M7 11v2a4 4 0 0 0 4 4h2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 4.2A10.9 10.9 0 0 1 12 4c7 0 10 8 10 8a18 18 0 0 1-2 3.2"/><path d="M6.6 6.6A18 18 0 0 0 2 12s3 8 10 8a10.9 10.9 0 0 0 5.4-1.4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-8 10-8 10 8 10 8-3 8-10 8S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.5l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7V5Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-inner">
+        <a class="brand" href="?view=library" data-filter="Todos">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="currentColor"/><path d="M13 14.5 22 30l9-15.5" fill="none" stroke="#10160b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32.5" cy="11.5" r="2.2" fill="#10160b"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">vault<span class="brand-dot">.</span></span>
+            <span class="brand-tagline">Creative library</span>
+          </span>
+        </a>
+
+        <nav class="nav-group" aria-labelledby="nav-discover">
+          <p class="nav-label" id="nav-discover">Descobrir</p>
+          <div class="nav-list" id="nav-categories">
+            <button class="nav-item" type="button" data-filter="Todos">
+              <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Todos os recursos</span><span class="nav-count" data-count-for="Todos">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Prompts">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Prompts</span><span class="nav-count" data-count-for="Prompts">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Scripts">
+              <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>Scripts</span><span class="nav-count" data-count-for="Scripts">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Skills">
+              <svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg><span>Skills</span><span class="nav-count" data-count-for="Skills">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Imagens">
+              <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Imagens</span><span class="nav-count" data-count-for="Imagens">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Templates">
+              <svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg><span>Templates</span><span class="nav-count" data-count-for="Templates">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Tipografia">
+              <svg class="icon" aria-hidden="true"><use href="#i-type"/></svg><span>Tipografia</span><span class="nav-count" data-count-for="Tipografia">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Paletas">
+              <svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Paletas</span><span class="nav-count" data-count-for="Paletas">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Fontes">
+              <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>Fontes</span><span class="nav-count" data-count-for="Fontes">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Workflows">
+              <svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg><span>Workflows</span><span class="nav-count" data-count-for="Workflows">0</span>
+            </button>
+          </div>
+        </nav>
+
+        <nav class="nav-group" aria-labelledby="nav-workspace">
+          <p class="nav-label" id="nav-workspace">Workspace</p>
+          <div class="nav-list">
+            <button class="nav-item" type="button" data-filter="Favoritos">
+              <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Favoritos</span><span class="nav-count" data-count-for="Favoritos">0</span>
+            </button>
+            <button class="nav-item" type="button" data-filter="Meus itens">
+              <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span>Meus itens</span><span class="nav-count" data-count-for="Meus itens">0</span>
+            </button>
+          </div>
+        </nav>
+
+        <nav class="nav-group" aria-labelledby="nav-tools">
+          <p class="nav-label" id="nav-tools">Ferramentas</p>
+          <div class="nav-list">
+            <button class="nav-item" type="button" data-view="generator">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Gerador criativo</span>
+            </button>
+            <button class="nav-item" type="button" data-view="guide">
+              <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Método do vídeo</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Local-first</strong>
+            <span>Sem conta. Sem servidor.</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+          <nav class="breadcrumb" aria-label="Trilha de navegação">
+            <span>Vault</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <strong id="crumb">Acervo</strong>
+          </nav>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-with-icon" id="import-btn" type="button" title="Importar catálogo ou backup" aria-label="Importar catálogo ou backup">
+            <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span class="btn-label">Importar</span>
+          </button>
+          <button class="btn btn-ghost btn-with-icon" id="export-btn" type="button" title="Exportar backup dos seus dados" aria-label="Exportar backup dos seus dados">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="btn-label">Backup</span>
+          </button>
+          <button class="btn btn-primary btn-with-icon" id="add-btn" type="button" aria-label="Criar novo item">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Novo item</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <section class="view" id="view-library" aria-label="Biblioteca">
+          <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+              <p class="kicker"><span class="status-dot" aria-hidden="true"></span> Creative library <span class="kicker-sep" aria-hidden="true">/</span> Vol. 01</p>
+              <h1 id="hero-title">Crie com <em>repertório.</em></h1>
+              <p class="hero-lede">Prompts, skills, scripts, paletas e referências para transformar briefing em direção. Copie, adapte, salve — tudo no seu navegador.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="hero-explore" type="button">
+                  Explorar acervo <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                </button>
+                <button class="btn btn-secondary" type="button" data-view="generator">Gerar direção criativa</button>
+              </div>
+              <p class="hero-meta"><span id="hero-count">184 recursos</span><span>9 categorias</span><span>100% local</span></p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <svg class="orbit-art" viewBox="0 0 620 440">
+                <defs>
+                  <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#c7fa8b" stop-opacity=".22"/>
+                    <stop offset=".55" stop-color="#c7fa8b" stop-opacity=".06"/>
+                    <stop offset="1" stop-color="#c7fa8b" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="heroRing" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e2ffc2" stop-opacity=".72"/>
+                    <stop offset=".5" stop-color="#c7fa8b" stop-opacity=".24"/>
+                    <stop offset="1" stop-color="#c7fa8b" stop-opacity="0"/>
+                  </linearGradient>
+                  <radialGradient id="heroCore" cx="34%" cy="28%" r="78%">
+                    <stop offset="0" stop-color="#f7ffe8"/>
+                    <stop offset=".42" stop-color="#c7fa8b"/>
+                    <stop offset="1" stop-color="#6d8f45"/>
+                  </radialGradient>
+                  <filter id="heroBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+                </defs>
+                <circle cx="310" cy="220" r="220" fill="url(#heroGlow)"/>
+                <g fill="none" stroke="url(#heroRing)" stroke-width="1">
+                  <ellipse cx="310" cy="220" rx="262" ry="76" transform="rotate(-28 310 220)"/>
+                  <ellipse cx="310" cy="220" rx="262" ry="76" transform="rotate(-12 310 220)"/>
+                  <ellipse cx="310" cy="220" rx="262" ry="76" transform="rotate(4 310 220)"/>
+                  <ellipse cx="310" cy="220" rx="262" ry="76" transform="rotate(20 310 220)"/>
+                  <ellipse cx="310" cy="220" rx="262" ry="76" transform="rotate(36 310 220)"/>
+                  <ellipse cx="310" cy="220" rx="262" ry="76" transform="rotate(52 310 220)"/>
+                  <ellipse cx="310" cy="220" rx="196" ry="196" stroke-dasharray="2 7" opacity=".45"/>
+                </g>
+                <circle cx="310" cy="220" r="104" fill="none" stroke="#c7fa8b" stroke-opacity=".15"/>
+                <circle cx="310" cy="220" r="84" fill="#c7fa8b" opacity=".18" filter="url(#heroBlur)"/>
+                <circle cx="310" cy="220" r="67" fill="url(#heroCore)"/>
+                <path d="M283 201 310 249 337 201" fill="none" stroke="#10160b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <g fill="#c7fa8b">
+                  <circle cx="507" cy="133" r="4"/>
+                  <circle cx="118" cy="300" r="3"/>
+                  <circle cx="438" cy="337" r="2.5"/>
+                  <circle cx="207" cy="102" r="2"/>
+                </g>
+                <g fill="none" stroke="#c7fa8b" stroke-opacity=".28">
+                  <circle cx="507" cy="133" r="10"/>
+                  <circle cx="118" cy="300" r="8"/>
+                </g>
+                <g fill="#8e9c90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" letter-spacing="2.1">
+                  <text x="394" y="86">ART DIRECTION</text>
+                  <text x="66" y="368">CODE / MOTION</text>
+                  <text x="438" y="372">SYSTEM 01</text>
+                </g>
+                <g stroke="#c7fa8b" stroke-opacity=".3">
+                  <path d="M39 70v18M30 79h18"/><path d="M560 330v14M553 337h14"/>
+                </g>
+              </svg>
+              <div class="hero-art-caption"><span>Design system</span><b>01</b></div>
+            </div>
+          </section>
+
+          <section class="stats" aria-label="Resumo do acervo">
+            <div class="stat">
+              <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+              <div><b id="stat-total">0</b><span>recursos no acervo</span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-grid"/></svg></span>
+              <div><b id="stat-categories">9</b><span>categorias</span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-icon stat-icon-heart" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+              <div><b id="stat-favorites">0</b><span>favoritos</span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-icon stat-icon-mine" aria-hidden="true"><svg class="icon"><use href="#i-folder"/></svg></span>
+              <div><b id="stat-mine">0</b><span>itens seus</span></div>
+            </div>
+          </section>
+
+          <section class="library" id="library" aria-labelledby="page-title">
+            <header class="section-head">
+              <div>
+                <p class="eyebrow" id="page-eyebrow">O seu arsenal criativo</p>
+                <h2 id="page-title" tabindex="-1">Explore o acervo</h2>
+              </div>
+              <p class="result-count" id="count" role="status" aria-live="polite">0 recursos</p>
+            </header>
+
+            <div class="toolbar">
+              <label class="search-box" for="search-input">
+                <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="search-input" type="search" placeholder="Buscar prompts, skills, referências…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar no acervo">
+                <kbd class="search-kbd" aria-hidden="true">/</kbd>
+                <button class="search-clear" id="clear-search" type="button" aria-label="Limpar busca" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+              </label>
+
+              <label class="select-wrap" for="sort-select">
+                <span class="sr-only">Ordenar por</span>
+                <select id="sort-select">
+                  <option value="default">Recomendados</option>
+                  <option value="az">A–Z</option>
+                  <option value="new">Recentes</option>
+                </select>
+                <svg class="icon select-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </label>
+
+              <div class="view-toggle" role="group" aria-label="Modo de visualização">
+                <button type="button" data-layout="grid" aria-label="Visualizar em grade" aria-pressed="true">
+                  <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+                </button>
+                <button type="button" data-layout="list" aria-label="Visualizar em lista" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="filters" id="filters" role="group" aria-label="Filtros rápidos"></div>
+
+            <div class="grid grid-cards" id="grid" data-layout="grid"></div>
+
+            <div class="empty-state" id="empty" hidden></div>
+            <div id="restore-slot"></div>
+
+            <div class="pagination" id="pagination">
+              <button class="btn btn-secondary" id="load-more" type="button" hidden>Carregar mais</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-generator" aria-labelledby="generator-title" hidden>
+          <header class="page-head">
+            <p class="eyebrow">Creative engine</p>
+            <h1 id="generator-title" tabindex="-1">Gerador de direção criativa</h1>
+            <p class="page-lede">Combine briefing, estética e movimento para montar um prompt pronto para colar no seu modelo favorito. Sem IA externa, sem chave de API.</p>
+          </header>
+
+          <div class="generator-layout">
+            <form class="panel generator-form" id="generator-form">
+              <div class="panel-head">
+                <div><h2>Briefing</h2><p>Defina o ponto de partida.</p></div>
+                <span class="panel-badge" aria-hidden="true">01</span>
+              </div>
+
+              <div class="field">
+                <label for="gen-project">Projeto</label>
+                <input id="gen-project" name="project" type="text" placeholder="Ex.: lançamento de uma marca" maxlength="120" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label for="gen-type">Objetivo</label>
+                <select id="gen-type" name="type">
+                  <option>Landing page cinematográfica</option>
+                  <option>Dashboard de produto</option>
+                  <option>Carrossel para redes</option>
+                  <option>Identidade visual</option>
+                  <option>Imagem de produto</option>
+                  <option>Objeto 3D</option>
+                  <option>Portfólio editorial</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="gen-style">Estética</label>
+                  <select id="gen-style" name="style">
+                    <option>Minimalismo editorial</option>
+                    <option>Futurismo orgânico</option>
+                    <option>Brutalismo refinado</option>
+                    <option>Luxo monocromático</option>
+                    <option>Retro futurista</option>
+                    <option>Glass e profundidade</option>
+                    <option>Swiss design</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="gen-palette">Paleta</label>
+                  <select id="gen-palette" name="palette"></select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="gen-motion">Motion</label>
+                <select id="gen-motion" name="motion">
+                  <option>Microinterações discretas</option>
+                  <option>Scroll reveal e stagger</option>
+                  <option>Parallax e órbitas</option>
+                  <option>Gradiente dinâmico</option>
+                  <option>Transições cinematográficas</option>
+                  <option>Prioridade estática e acessível</option>
+                </select>
+              </div>
+
+              <div class="palette-preview" id="palette-preview" aria-hidden="true"></div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Gerar prompt <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></button>
+                <button class="btn btn-secondary" id="randomize-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg> Surpreenda-me</button>
+              </div>
+            </form>
+
+            <section class="panel output-panel" aria-labelledby="output-title">
+              <div class="panel-head">
+                <div><h2 id="output-title">Prompt gerado</h2><p>Edite antes de copiar ou salvar.</p></div>
+                <span class="panel-badge" aria-hidden="true">02</span>
+              </div>
+              <label class="sr-only" for="generated-prompt">Prompt gerado</label>
+              <textarea id="generated-prompt" class="code-textarea output-textarea" spellcheck="false"></textarea>
+              <div class="form-actions">
+                <button class="btn btn-primary" id="copy-generated" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copiar</button>
+                <button class="btn btn-secondary" id="save-generated" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Salvar no acervo</button>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel asset-panel" aria-labelledby="asset-title">
+            <div class="panel-head">
+              <div><h2 id="asset-title">Fábrica de fundos vetoriais</h2><p>Gere variações originais com cores, formas e semente. Cada resultado é SVG editável.</p></div>
+              <span class="panel-badge" aria-hidden="true">SVG</span>
+            </div>
+
+            <div class="asset-layout">
+              <form class="asset-controls" id="asset-form">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="asset-style">Estilo</label>
+                    <select id="asset-style">
+                      <option>Órbita</option>
+                      <option>Ondas</option>
+                      <option>Geometria modular</option>
+                      <option>Constelação</option>
+                      <option>Topografia</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="asset-ratio">Formato</label>
+                    <select id="asset-ratio">
+                      <option value="1200,675">16:9 · horizontal</option>
+                      <option value="1080,1350">4:5 · post</option>
+                      <option value="1080,1080">1:1 · quadrado</option>
+                      <option value="1080,1920">9:16 · stories</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field color-field">
+                    <label for="asset-bg">Fundo <code id="asset-bg-hex">#101820</code></label>
+                    <input id="asset-bg" type="color" value="#101820">
+                  </div>
+                  <div class="field color-field">
+                    <label for="asset-accent">Traço <code id="asset-accent-hex">#c7fa8b</code></label>
+                    <input id="asset-accent" type="color" value="#c7fa8b">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="asset-density">Densidade <output id="asset-density-value" for="asset-density">12</output></label>
+                  <input id="asset-density" type="range" min="4" max="32" value="12" step="1">
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="asset-seed">Semente</label>
+                    <input id="asset-seed" type="number" min="0" max="999999999" value="42" inputmode="numeric">
+                  </div>
+                  <div class="field field-button">
+                    <span class="field-label">Variação</span>
+                    <button class="btn btn-secondary" id="asset-random" type="button"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg> Nova semente</button>
+                  </div>
+                </div>
+
+                <div class="form-actions asset-actions">
+                  <button class="btn btn-primary" id="asset-download" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar SVG</button>
+                  <button class="btn btn-secondary" id="asset-copy" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copiar</button>
+                  <button class="btn btn-ghost" id="asset-save" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Salvar</button>
+                </div>
+              </form>
+
+              <div class="asset-preview">
+                <img id="asset-img" alt="Prévia do fundo vetorial gerado" width="1200" height="675" decoding="async">
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-guide" aria-labelledby="guide-title" hidden>
+          <header class="page-head guide-head">
+            <p class="eyebrow">Referência / vídeo</p>
+            <h1 id="guide-title" tabindex="-1">O método por trás dos projetos</h1>
+            <p class="page-lede">Uma leitura da transcrição pública do vídeo de Bárbara Fróes. Os recursos deste acervo são reconstruções originais e não reproduzem o conteúdo privado do curso.</p>
+          </header>
+
+          <div class="guide-layout">
+            <article class="guide-article">
+              <ol class="timeline">
+                <li class="timeline-item">
+                  <span class="timeline-time">00:39–02:24</span>
+                  <div class="timeline-body">
+                    <h2>Claude + Figma</h2>
+                    <p>Carrosséis para clientes, capas de curso, organização e edição de elementos no Figma. A criadora mostra seu banco de skills, mas não publica todas as instruções.</p>
+                    <p class="guide-links">No acervo: <button type="button" data-filter="Prompts">Prompts</button><button type="button" data-filter="Skills">Skills</button><button type="button" data-filter="Templates">Templates</button></p>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-time">03:22–04:13</span>
+                  <div class="timeline-body">
+                    <h2>Automação criativa</h2>
+                    <p>O vídeo mostra como usar IA para acelerar processos, 3D, interações e edição de vídeo. A ideia central é remover trabalho repetitivo sem terceirizar o julgamento visual.</p>
+                    <p class="guide-links">No acervo: <button type="button" data-filter="Scripts">Scripts</button><button type="button" data-filter="Workflows">Workflows</button><button type="button" data-view="generator">Gerador</button></p>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-time">04:47–06:17</span>
+                  <div class="timeline-body">
+                    <h2>Branding + prototipação</h2>
+                    <p>Direção de arte, identidade, logo e protótipo 3D são preparados pelo estúdio. Claude Code auxilia em efeitos e motion; a sócia desenvolve a página.</p>
+                    <p class="guide-links">No acervo: <button type="button" data-filter="Templates">Templates</button><button type="button" data-filter="Paletas">Paletas</button><button type="button" data-filter="Tipografia">Tipografia</button><button type="button" data-filter="Scripts">Scripts</button></p>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-time">06:26–07:38</span>
+                  <div class="timeline-body">
+                    <h2>Magnific + Nano Banana</h2>
+                    <p>Um workflow de geração e variações de imagens, com prompts organizados e assets inseridos no Figma. O workflow completo é reservado aos alunos; aqui está a reconstrução do pipeline.</p>
+                    <p class="guide-links">No acervo: <button type="button" data-filter="Imagens">Imagens</button><button type="button" data-filter="Prompts">Prompts</button><button type="button" data-filter="Workflows">Workflows</button></p>
+                  </div>
+                </li>
+              </ol>
+
+              <section class="guide-section" aria-labelledby="guide-use">
+                <p class="eyebrow">Aplicação</p>
+                <h2 id="guide-use">Como usar em qualquer projeto</h2>
+                <ol class="numbered-list">
+                  <li>Defina briefing, público e objetivo antes de abrir a ferramenta.</li>
+                  <li>Pesquise referências na categoria Fontes e confira licenças de uso.</li>
+                  <li>Combine paleta, tipografia, imagens e estilo no Gerador.</li>
+                  <li>Copie uma Skill ou um Prompt para orientar a sua IA.</li>
+                  <li>Use scripts e templates como ponto de partida, não como resposta final.</li>
+                  <li>Teste responsividade, acessibilidade, performance e estados vazios.</li>
+                  <li>Salve o resultado no Vault e exporte um backup.</li>
+                </ol>
+              </section>
+
+              <section class="guide-section" aria-labelledby="guide-github">
+                <p class="eyebrow">Publicação</p>
+                <h2 id="guide-github">Como manter a coleção no GitHub</h2>
+                <p>O Vault é um site estático. Não existe banco de dados, conta ou backend: o catálogo público vive em <code>assets/js/catalog.js</code> e seus itens pessoais ficam no <code>localStorage</code> do navegador.</p>
+                <div class="callout">
+                  <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+                  <p>Para publicar seus itens para todos, exporte o catálogo completo abaixo e substitua <code>assets/js/catalog.js</code> no repositório. Não inclua dados privados em repositórios públicos.</p>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" id="export-catalog-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Exportar catálogo completo</button>
+                </div>
+                <p class="small-note">O arquivo gerado contém os itens visíveis — incluindo os seus, se houver. Faça backup dos dados locais separadamente em <strong>Backup</strong>.</p>
+              </section>
+
+              <section class="guide-section" aria-labelledby="guide-ethos">
+                <p class="eyebrow">Princípios</p>
+                <h2 id="guide-ethos">O que torna o acervo útil</h2>
+                <div class="principles">
+                  <div class="principle"><span>01</span><h3>Originalidade</h3><p>Referência orienta decisão; não substitui autoria. Nenhum item foi feito para imitar marcas ou pessoas.</p></div>
+                  <div class="principle"><span>02</span><h3>Licenças</h3><p>Confira a licença de cada fonte, imagem e fonte tipográfica antes de usar em trabalho comercial.</p></div>
+                  <div class="principle"><span>03</span><h3>Verificação</h3><p>Trate qualquer saída de IA como rascunho. Revise contraste, semântica, responsividade e performance.</p></div>
+                  <div class="principle"><span>04</span><h3>Privacidade</h3><p>Seus favoritos e itens ficam no navegador. O site não envia dados para servidores.</p></div>
+                </div>
+              </section>
+            </article>
+
+            <aside class="guide-aside">
+              <section class="panel aside-panel">
+                <h2>Neste acervo</h2>
+                <div class="aside-links">
+                  <button type="button" data-filter="Prompts"><span>Prompts</span><small>Briefings prontos</small></button>
+                  <button type="button" data-filter="Skills"><span>Skills</span><small>SKILL.md reutilizáveis</small></button>
+                  <button type="button" data-filter="Scripts"><span>Scripts</span><small>Efeitos em HTML e CSS</small></button>
+                  <button type="button" data-filter="Templates"><span>Templates</span><small>Páginas editáveis</small></button>
+                  <button type="button" data-filter="Fontes"><span>Fontes</span><small>Referências e licenças</small></button>
+                </div>
+              </section>
+
+              <section class="panel aside-panel">
+                <h2>Assistir</h2>
+                <p>Vídeo original que inspirou a curadoria deste acervo.</p>
+                <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=t1bT_lB3Pd4" target="_blank" rel="noopener noreferrer">Abrir no YouTube <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </section>
+
+              <section class="panel aside-panel">
+                <h2>Atalhos</h2>
+                <dl class="shortcut-list">
+                  <div><dt><kbd>/</kbd> ou <kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Buscar no acervo</dd></div>
+                  <div><dt><kbd>Esc</kbd></dt><dd>Fechar diálogo ou menu</dd></div>
+                  <div><dt><kbd>Enter</kbd></dt><dd>Abrir o item em foco</dd></div>
+                </dl>
+              </section>
+
+              <section class="panel aside-panel aside-note">
+                <h2>Créditos</h2>
+                <p>Curadoria e reconstrução originais. Estrutura de design e movimento orientada pelas skills públicas de <a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener noreferrer">Emil Kowalski</a>.</p>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-brand">
+          <span class="footer-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="currentColor"/><path d="M13 14.5 22 30l9-15.5" fill="none" stroke="#10160b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32.5" cy="11.5" r="2.2" fill="#10160b"/></svg></span>
+          <div><strong>vault<span class="brand-dot">.</span></strong><span>Seu acervo, suas regras.</span></div>
+        </div>
+        <p class="footer-meta"><span>HTML · CSS · JS</span><span>Local-first</span><span>Sem banco de dados</span><span>© <span id="year">2026</span></span></p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <dialog class="modal modal-detail" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="modal-content" id="detail-body"></div>
+  </dialog>
+
+  <dialog class="modal modal-editor" id="editor-dialog" aria-labelledby="editor-title">
+    <form class="modal-content" id="item-form" novalidate>
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow" id="editor-eyebrow">Coleção pessoal</p>
+          <h2 id="editor-title">Novo item</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="editor-dialog" aria-label="Fechar editor">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <div class="field">
+          <label for="item-title">Título <span class="required" aria-hidden="true">*</span></label>
+          <input id="item-title" name="title" type="text" required maxlength="100" autocomplete="off" placeholder="Ex.: Prompt para landing editorial">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="item-category">Categoria</label>
+            <select id="item-category" name="category"></select>
+          </div>
+          <div class="field">
+            <label for="item-kind">Tipo de preview</label>
+            <select id="item-kind" name="kind">
+              <option value="text">Texto copiável</option>
+              <option value="demo">HTML interativo (isolado)</option>
+              <option value="html">HTML estático / visual</option>
+              <option value="asset">Imagem via URL ou SVG</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="kind-hint">Texto: apenas conteúdo copiável. HTML interativo roda isolado em sandbox.</p>
+
+        <div class="field">
+          <label for="item-description">Descrição</label>
+          <textarea id="item-description" name="description" rows="3" maxlength="500" placeholder="O que este item resolve?"></textarea>
+          <span class="field-meta" id="desc-count">0/500</span>
+        </div>
+
+        <div class="field">
+          <label for="item-tags">Tags <span class="hint-inline">separadas por vírgula</span></label>
+          <input id="item-tags" name="tags" type="text" placeholder="motion, css, minimalismo" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="item-url">Link de referência <span class="hint-inline">opcional</span></label>
+          <input id="item-url" name="url" type="url" placeholder="https://..." autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="item-content">Conteúdo copiável</label>
+          <textarea id="item-content" name="content" class="code-textarea" rows="9" placeholder="Cole seu prompt, código, SVG ou notas."></textarea>
+          <span class="field-meta" id="content-count">0 caracteres</span>
+        </div>
+
+        <div class="field" id="preview-field" hidden>
+          <label for="item-preview">Preview HTML <span class="hint-inline">opcional</span></label>
+          <textarea id="item-preview" name="preview" class="code-textarea" rows="5" placeholder="HTML curto para o card. Se vazio, usamos o conteúdo."></textarea>
+          <span class="field-meta">Renderizado em sandbox, sem acesso à página.</span>
+        </div>
+      </div>
+
+      <footer class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-close="editor-dialog">Cancelar</button>
+        <button class="btn btn-primary" id="editor-submit" type="submit">Salvar item</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <input id="import-file" type="file" accept=".json,.js,application/json,text/javascript" aria-label="Escolher arquivo de catálogo ou backup" hidden>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">O Vault precisa de JavaScript para filtrar o acervo, salvar favoritos e abrir os detalhes. Ative o JavaScript para continuar.</div>
+  </noscript>
+</body>
+</html>
